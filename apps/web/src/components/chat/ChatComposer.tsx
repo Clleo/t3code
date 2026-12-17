@@ -1,5 +1,7 @@
 import { copySnapshot } from "./copySnapshot";
 import { composerRequiresModifier } from "@t3tools/client-runtime/composer-shortcut-context";
+import type { PromptCacheUsageInput } from "@t3tools/client-runtime/prompt-cache-status";
+import type { ComposerContextUsage } from "./ComposerCacheStatus";
 import { voiceMessageDuration } from "@t3tools/shared/speech";
 import { recordingFile } from "../files/voiceWaveform";
 import { VoiceInputSetup } from "./VoiceInputSetup";
@@ -527,6 +529,8 @@ export interface ChatComposerProps {
   /** The Scroll to end button is showing just above the composer, where the level pill floats. */
   scrollToEndShown?: boolean;
   resumeCompactionTokens: number | null;
+  promptCacheUsage?: PromptCacheUsageInput | null;
+  promptCacheContext?: ComposerContextUsage | null;
   keepFullHistory: boolean;
   onToggleKeepFullHistory: () => void;
   onUsageLimitsCommand?: (() => void) | undefined;
@@ -3348,6 +3352,8 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
         selectedModel={selectedModel}
         selectedProviderModels={selectedProviderModels}
         composerModelOptions={composerModelOptions}
+        promptCacheUsage={props.promptCacheUsage ?? null}
+        promptCacheContext={props.promptCacheContext ?? null}
         reportedModelSelection={reportedModelSelection}
         promptUltrathink={promptUltrathink}
         onPromptEdit={editPromptFromTraitsStable}

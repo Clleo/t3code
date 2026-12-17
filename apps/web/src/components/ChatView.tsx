@@ -3095,6 +3095,21 @@ export default function ChatView(props: ChatViewProps) {
   const resumeCompactionAvailable = useDeadlinePassed(resumeCompactionDeadlineMs);
   const resumeCompactionTokens =
     activeContextWindow && resumeCompactionAvailable ? activeContextWindow.usedTokens : null;
+  const promptCacheUsage = activeContextWindow
+    ? {
+        promptCacheExpiresAt: activeThreadLiveTokenUsage?.promptCacheExpiresAt,
+        promptCacheTtlMs: activeThreadLiveTokenUsage?.promptCacheTtlMs,
+        updatedAt: activeContextWindow.updatedAt,
+        inputTokens: activeContextWindow.inputTokens,
+        cachedInputTokens: activeContextWindow.cachedInputTokens,
+      }
+    : null;
+  const promptCacheContext = activeContextWindow
+    ? {
+        usedTokens: activeContextWindow.usedTokens,
+        maxTokens: activeContextWindow.maxTokens ?? null,
+      }
+    : null;
   const [fullHistoryThreadKeys, setFullHistoryThreadKeys] = useState<ReadonlySet<string>>(
     () => new Set(),
   );
@@ -4538,6 +4553,8 @@ export default function ChatView(props: ChatViewProps) {
                                     : composerBannerItems
                                 }
                                 resumeCompactionTokens={resumeCompactionTokens}
+                                promptCacheUsage={promptCacheUsage}
+                                promptCacheContext={promptCacheContext}
                                 keepFullHistory={keepFullHistory}
                                 onToggleKeepFullHistory={toggleKeepFullHistoryStable}
                                 sideChatAvailable={sideChat.available}

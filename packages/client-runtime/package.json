@@ -104,6 +104,10 @@
       "types": "./src/diffFileOrder.ts",
       "default": "./src/diffFileOrder.ts"
     },
+    "./prompt-cache-status": {
+      "types": "./src/state/promptCacheStatus.ts",
+      "default": "./src/state/promptCacheStatus.ts"
+    },
     "./handoff": {
       "types": "./src/handoff.ts",
       "default": "./src/handoff.ts"

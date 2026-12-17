@@ -23,6 +23,8 @@ import type { EffortDisplay } from "@t3tools/contracts/settings";
 import { cn } from "~/lib/utils";
 import { resolveComposerTraitsInput } from "./composerProviderState";
 import { useApplyThreadModelPick } from "./useApplyThreadModelPick";
+import { ComposerCacheStatus, type ComposerContextUsage } from "./ComposerCacheStatus";
+import type { PromptCacheUsageInput } from "@t3tools/client-runtime/prompt-cache-status";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import {
   ComposerEffortColumn,
@@ -42,6 +44,8 @@ const MODEL_TRIGGER_STATES = "data-popup-open:bg-accent data-popup-open:text-for
 
 export function ComposerControlsBar(props: {
   environmentId: EnvironmentId;
+  promptCacheUsage?: PromptCacheUsageInput | null;
+  promptCacheContext?: ComposerContextUsage | null;
   workspaceCwd: string | null;
   routeKind: ChatComposerProps["routeKind"];
   routeThreadRef: ChatComposerProps["routeThreadRef"];
@@ -268,6 +272,10 @@ export function ComposerControlsBar(props: {
     </ComposerControl>
   ) : (
     <>
+      <ComposerCacheStatus
+        usage={props.promptCacheUsage ?? null}
+        context={props.promptCacheContext ?? null}
+      />
       {composerModelPicker}
 
       <>
