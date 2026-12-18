@@ -155,3 +155,7 @@ Read the matching doc before changing code in that area; code review enforces th
 - No continuously repainting animations; they peg the GPU on high-refresh displays.
 - Security matters, but do not over-index on dev-mode or maintainer-only features. Read [SECURITY.md](SECURITY.md) before auditing or triaging reports.
 - If a rule here fights the task in front of you, say so loudly and get a human sign-off before breaking it.
+
+## Fork maintenance (Clleo/t3code)
+
+- Updating this fork's desktop build with the cache-status footer after an upstream release: follow [06_fork-update-runbook.md](docs/operations/06_fork-update-runbook.md). Do not commit or push without the user's request.
